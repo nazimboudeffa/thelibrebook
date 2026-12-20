@@ -1,0 +1,27 @@
+{
+  "name": "thelibrebook",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "seed": "node scripts/seed.mjs"
+  },
+  "dependencies": {
+    "@auth/mongodb-adapter": "3.11.3",
+    "mongodb": "6.22.0",
+    "next": "15.5.29",
+    "next-auth": "5.0.0-beta.32",
+    "nodemailer": "7.0.13",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.21",
+    "@types/nodemailer": "6.4.17",
+    "@types/react": "19.1.5",
+    "@types/react-dom": "19.1.5",
+    "typescript": "5.9.3"
+  }
+}

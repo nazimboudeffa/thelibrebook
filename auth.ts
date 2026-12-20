@@ -1,0 +1,28 @@
+import NextAuth from "next-auth";
+import Nodemailer from "next-auth/providers/nodemailer";
+import { MongoDBAdapter } from "@auth/mongodb-adapter";
+import { client, DB_NAME } from "@/lib/mongodb";
+
+export const { handlers, auth, signIn, signOut } = NextAuth({
+  adapter: MongoDBAdapter(client, { databaseName: DB_NAME }),
+  providers: [
+    Nodemailer({
+      server: process.env.EMAIL_SERVER ?? "smtp://127.0.0.1:587",
+      from: process.env.EMAIL_FROM ?? "Thelibrebook <no-reply@example.com>",
+      maxAge: Number(process.env.EMAIL_MAX_AGE ?? 600),
+    }),
+  ],
+  session: { strategy: "database" },
+  pages: { signIn: "/login" },
+  secret:
+    process.env.AUTH_SECRET ??
+    (process.env.NODE_ENV === "development" ? "dev-only-secret-change-me" : undefined),
+  callbacks: {
+    async session({ session, user }) {
+      if (session.user) {
+        session.user.id = user.id;
+      }
+      return session;
+    },
+  },
+});
