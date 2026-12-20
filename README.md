@@ -44,7 +44,9 @@ données figées de 2005 : le site reste visitable.
 
 Auth.js v5 (next-auth beta) + `@auth/mongodb-adapter`, session en base, provider **Nodemailer** :
 l'utilisateur reçoit un lien magique valable 10 minutes (`EMAIL_MAX_AGE`). Configurer `EMAIL_SERVER`
-et `EMAIL_FROM` dans `.env.local`. Les comptes seedés sont `dupont@example.com`,
+et `EMAIL_FROM` dans `.env.local`. La connexion se fait sur `/login`, sans page d'inscription :
+Auth.js crée automatiquement le compte lors de la première connexion avec une adresse vérifiée.
+Les comptes seedés sont `dupont@example.com`,
 `durand@example.com` et `mark.zuckerberg@facebook.com` — **aucun mot de passe** n'est stocké.
 
 ## Logique des messages (identique à Social140)

@@ -21,9 +21,6 @@ function LoginLeftPanel() {
               <p>
                 <Link href="/login">[ login ]</Link>
               </p>
-              <p>
-                <Link href="/register">[ register ]</Link>
-              </p>
             </div>
           </td>
         </tr>
@@ -64,17 +61,7 @@ export default async function LoginPage({ searchParams }: Props) {
             </tbody>
           </table>
           <input type="submit" value="Login" className="inputsubmit" name="submit" />
-          &nbsp;&nbsp;
-          <Link className="inputsubmit" href="/register">
-            Register
-          </Link>
         </form>
-        <p>
-          &nbsp;<br />
-          If you have forgotten your password, click <Link href="/reset">here</Link> to reset it.
-          <br />
-          &nbsp;
-        </p>
         {sent && (
           <p className="blue">Lien magique envoyé. Vérifiez votre boîte mail (et les spams).</p>
         )}

@@ -11,27 +11,19 @@ export function DefaultLeftPanel() {
               <p />
               <form action={sendMagicLinkAction}>
                 Email:
-                <br /> <input type="hidden" name="noerror" value="1" />
-                <input className="inputtext" type="text" name="email" defaultValue="" size={20} />
-                <br /> Password:
                 <br />
-                <input className="inputtext" type="password" name="pass" size={20} />
+                <input className="inputtext" type="email" name="email" size={20} required />
+                <br />
+                <span>Magic link by email</span>
                 <br />
                 <div style={{ textAlign: "center" }}>
                   <input className="inputsubmit" type="submit" value="login" />
-                  &nbsp;
-                  <Link className="inputsubmit" href="/register">register</Link>
                 </div>
               </form>
             </td>
           </tr>
         </tbody>
       </table>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `document.getElementById('email')?.focus();`,
-        }}
-      />
     </>
   );
 }

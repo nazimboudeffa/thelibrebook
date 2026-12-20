@@ -18,7 +18,6 @@ export function LegacyMenu({ logged = false }: { logged?: boolean }) {
       ]
     : [
         { href: "/login", label: "login" },
-        { href: "/register", label: "register" },
         { href: "/about", label: "about" },
         { href: "/faq", label: "faq" },
       ];
