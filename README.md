@@ -1,6 +1,6 @@
 # The Librebook
 
-Migration progressive du clone pédagogique **Thelibrebook 2005** (PHP) vers **Next.js 15 + MongoDB**.
+Migration progressive du clone pédagogique **thefaceebook-2005** (PHP) disponible sur mon GitHub vers **Next.js 15 + MongoDB**.
 L'interface conserve volontairement les tableaux, le CSS et les images d'origine.
 
 > Le clone d'origine n'était pas le vrai code de 2005 : c'était du HTML statique avec des
