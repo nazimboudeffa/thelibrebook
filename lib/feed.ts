@@ -15,8 +15,8 @@ type UserRecord = {
 function displayName(user?: UserRecord): FeedAuthor {
   if (!user) return { id: "", name: "Utilisateur" };
   const id = user._id ? String(user._id) : "";
+  if (user.name?.trim() && !user.name.includes("@")) return { id, name: user.name, handle: user.handle ?? user.screenname };
   if (user.handle?.trim()) return { id, name: user.handle, handle: user.handle };
-  if (user.name?.trim() && !user.name.includes("@")) return { id, name: user.name, handle: user.screenname };
   if (user.handle?.trim()) return { id, name: user.handle, handle: user.handle };
   if (user.screenname?.trim()) return { id, name: user.screenname, handle: user.screenname };
   return { id, name: "Utilisateur" };
