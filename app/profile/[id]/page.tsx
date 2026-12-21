@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { auth } from "@/auth";
 import { createPostAction } from "@/actions/social";
+import { logoutAction } from "@/actions/auth";
 import { getPostsByAuthor } from "@/lib/feed";
 import { getUserById } from "@/lib/users";
 import type { FeedPost } from "@/lib/types";
@@ -36,6 +37,11 @@ export default async function ProfilePage({ params }: Props) {
             <Link href="/profile">Profil</Link>
             <Link href="/friends">Amis</Link>
             <Link href="/messages">Messages</Link>
+            {session?.user?.id && (
+              <form action={logoutAction} style={{ display: "inline" }}>
+                <button type="submit" className="tlb-logout">Se déconnecter</button>
+              </form>
+            )}
           </nav>
         </div>
       </div>
