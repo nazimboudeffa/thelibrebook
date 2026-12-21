@@ -1,22 +1,17 @@
 import { legacyContent } from "@/lib/legacy-content";
-import { DefaultLeftPanel, LoggedLeftPanel } from "@/components/left-panels";
-import { LegacyShell } from "@/components/legacy-shell";
+import { TlbShell } from "@/components/tlb-shell";
 
-/**
- * Affiche une page textuelle d'origine (about, faq, terms, ...) telle quelle,
- * dans l'habillage React. Le HTML est figé : il vient du clone statique de 2005.
- */
+/** Page annexe pleine largeur, sans colonne de gauche ni login. */
 export function LegacyContent({ name }: { name: string }) {
   return <div dangerouslySetInnerHTML={{ __html: legacyContent[name] ?? legacyContent.privacy }} />;
 }
 
 export function StaticPage({ name, logged = false }: { name: string; logged?: boolean }) {
   return (
-    <LegacyShell
-      logged={logged}
-      leftPanel={logged ? <LoggedLeftPanel /> : <DefaultLeftPanel />}
-    >
-      <LegacyContent name={name} />
-    </LegacyShell>
+    <TlbShell logged={logged}>
+      <div style={{ padding: "12px 16px" }}>
+        <LegacyContent name={name} />
+      </div>
+    </TlbShell>
   );
 }
