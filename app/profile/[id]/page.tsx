@@ -67,6 +67,7 @@ export default async function ProfilePage({ params }: Props) {
           {isMe && (
             <p><Link href="/edit_profile"><button className="tlb-btn" type="button">Modifier le profil</button></Link></p>
           )}
+          {user.screenname && <p className="tlb-status">@{user.screenname}</p>}
           {posts[0] && <p className="tlb-status">{firstName} est {posts[0].content}</p>}
 
           {isMe && (

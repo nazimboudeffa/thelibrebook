@@ -2,6 +2,7 @@ import NextAuth from "next-auth";
 import Nodemailer from "next-auth/providers/nodemailer";
 import { MongoDBAdapter } from "@auth/mongodb-adapter";
 import { client, DB_NAME } from "@/lib/mongodb";
+import { assignRandomUsername } from "@/lib/username";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: MongoDBAdapter(client, { databaseName: DB_NAME }),
@@ -17,6 +18,24 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   secret:
     process.env.AUTH_SECRET ??
     (process.env.NODE_ENV === "development" ? "dev-only-secret-change-me" : undefined),
+  events: {
+    async createUser({ user }) {
+      if (user.id) {
+        const db = client.db(DB_NAME);
+        await assignRandomUsername(db, user.id).catch(() => {});
+      }
+    },
+    async signIn({ user }) {
+      if (user.id) {
+        const db = client.db(DB_NAME);
+        const doc = await db.collection("users").findOne(
+          { _id: new (await import("mongodb")).ObjectId(user.id) },
+          { projection: { handle: 1 } },
+        ).catch(() => null);
+        if (doc && !doc.handle) await assignRandomUsername(db, user.id).catch(() => {});
+      }
+    },
+  },
   callbacks: {
     async session({ session, user }) {
       if (session.user) {

@@ -7,7 +7,8 @@ import { getUserById } from "@/lib/users";
 
 export const dynamic = "force-dynamic";
 
-export default async function EditProfilePage() {
+export default async function EditProfilePage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  const { error } = await searchParams;
   const session = await auth().catch(() => null);
   if (!session?.user?.id) redirect("/login");
   const user = await getUserById(session.user.id);
@@ -26,7 +27,12 @@ export default async function EditProfilePage() {
         <div className="tlb-right">
           <h1>Modifier le profil</h1>
           <form className="tlb-status-box" action={updateProfileAction}>
-            <div>Nom :</div>
+            {error === "handle" && <p>Username invalide : 2 à 20 caractères, lettres minuscules, chiffres et underscore.</p>}
+            {error === "taken" && <p>Ce username est déjà pris.</p>}
+            <div>Username (@) :</div>
+            <input name="handle" defaultValue={user?.screenname ?? ""} placeholder="nazimleduc" style={{ width: "70%" }} />
+            <div className="tlb-quota">2 à 20 caractères, minuscules, chiffres et underscore. Unique.</div>
+            <div style={{ marginTop: 8 }}>Nom :</div>
             <input name="name" defaultValue={user?.name ?? ""} required style={{ width: "70%" }} />
             <div style={{ marginTop: 8 }}>Ville :</div>
             <input name="home_town" defaultValue={user?.home_town ?? ""} style={{ width: "70%" }} />

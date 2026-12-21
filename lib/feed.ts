@@ -18,7 +18,6 @@ function displayName(user?: UserRecord): FeedAuthor {
   if (user.name?.trim()) return { id, name: user.name, handle: user.handle ?? user.screenname };
   if (user.handle?.trim()) return { id, name: user.handle, handle: user.handle };
   if (user.screenname?.trim()) return { id, name: user.screenname, handle: user.screenname };
-  if (user.email) return { id, name: user.email.split("@")[0] };
   return { id, name: "Utilisateur" };
 }
 

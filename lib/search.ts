@@ -62,7 +62,7 @@ export async function searchUsers(query: string, school?: string): Promise<Searc
 
     return docs.map((doc) => ({
       id: String(doc._id),
-      name: String(doc.name ?? doc.handle ?? doc.screenname ?? doc.email ?? "Utilisateur"),
+      name: String(doc.name ?? doc.handle ?? doc.screenname ?? "Utilisateur"),
       email: String(doc.email ?? ""),
       school: String(doc.school ?? ""),
       picture: String(doc.picture ?? "default.jpg"),

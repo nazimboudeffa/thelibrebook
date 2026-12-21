@@ -35,9 +35,9 @@ export async function getUserById(id: string): Promise<LegacyUser | undefined> {
         return {
           ...fallback,
           id,
-          name: String(doc.name ?? doc.handle ?? doc.email ?? fallback.name),
+          name: String(doc.name ?? doc.handle ?? fallback.name),
           email: String(doc.email ?? ""),
-          screenname: String(doc.screenname ?? doc.handle ?? ""),
+          screenname: String(doc.handle ?? doc.screenname ?? ""),
           school: String(doc.school ?? ""),
           home_town: String(doc.home_town ?? ""),
           high_school: String(doc.high_school ?? ""),
