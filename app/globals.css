@@ -295,3 +295,30 @@ body {
 .legacy-page {
   margin:auto;
 }
+
+/* The Libre Book — profil façon maquette 2005 validée par Naz */
+.tlb { font-family: "Lucida Grande", Tahoma, Verdana, sans-serif; font-size: 11px; color: #333; background: #fff; min-height: 100vh; }
+.tlb a { color: #3b5a8a; }
+.tlb-bar { background: #39558c; color: #fff; padding: 6px 0; }
+.tlb-bar-in { width: 760px; max-width: 94vw; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+.tlb-logo { font-size: 22px; font-weight: bold; letter-spacing: -1px; }
+.tlb-bar nav a { color: #dbe4f5; margin-left: 14px; font-size: 11px; }
+.tlb-page { width: 760px; max-width: 94vw; margin: 0 auto; padding: 14px 0 40px; display: flex; gap: 18px; }
+.tlb-left { width: 200px; flex: none; }
+.tlb-right { flex: 1; min-width: 0; }
+.tlb-photo { width: 200px; height: 200px; background: #dbe4f5; border: 1px solid #b6c3dd; display: flex; align-items: center; justify-content: center; font-size: 64px; color: #39558c; }
+.tlb h2 { font-size: 11px; background: #dbe4f5; color: #39558c; padding: 3px 6px; margin: 14px 0 6px; border-top: 1px solid #b6c3dd; }
+.tlb-info div { padding: 2px 6px; }
+.tlb-info b { color: #777; font-weight: normal; display: inline-block; width: 60px; }
+.tlb h1 { font-size: 20px; margin: 0; color: #222; }
+.tlb-status { color: #555; margin: 4px 0 2px; font-size: 12px; }
+.tlb-status-box { border: 1px solid #b6c3dd; background: #f7f9fd; padding: 8px; margin: 12px 0; }
+.tlb-status-box input { width: 70%; font: inherit; padding: 4px; border: 1px solid #b6c3dd; }
+.tlb-btn { background: #39558c; color: #fff; border: 1px solid #2c4470; padding: 4px 14px; font: inherit; cursor: pointer; }
+.tlb-quota { color: #888; margin-top: 5px; }
+.tlb-wall-post { border-top: 1px solid #e3e8f2; padding: 9px 2px; display: flex; gap: 9px; }
+.tlb-ava { width: 50px; height: 50px; flex: none; background: #eef2fa; border: 1px solid #c9d4ea; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #39558c; }
+.tlb-who { font-weight: bold; }
+.tlb-when { color: #999; }
+.tlb-acts { margin-top: 4px; color: #3b5a8a; }
+.tlb-foot { width: 760px; max-width: 94vw; margin: 0 auto; border-top: 1px solid #dbe4f5; padding: 10px 0; color: #888; display: flex; justify-content: space-between; }
