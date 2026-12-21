@@ -53,7 +53,8 @@ export default async function ProfilePage({ params }: Props) {
           <div className="tlb-info">
             {user.home_town && <div><b>Ville :</b> {user.home_town}</div>}
             {user.school && <div><b>École :</b> {user.school}</div>}
-            <div><b>Site :</b> <a href="https://codewithadu.de">codewithadu.de</a></div>
+            {user.screenname && <div><b>Username :</b> @{user.screenname}</div>}
+            {user.interests && <div><b>Centres d&apos;intérêt :</b> {user.interests}</div>}
             {user.member_since && <div><b>Membre :</b> depuis {user.member_since}</div>}
           </div>
           <h2>Le fil oublie</h2>
