@@ -25,7 +25,7 @@ export function TlbShell({ logged, children }: { logged: boolean; children: Reac
       </div>
       {children}
       <div className="tlb-foot">
-        <span>the libre book © 2026 · une expérience personnelle de codewithadu.de</span>
+        <span>the libre book © 2026</span>
         <span>
           <Link href="/about">À propos</Link> · <Link href="/terms">Conditions</Link> ·{" "}
           <Link href="/policy">Confidentialité</Link>
