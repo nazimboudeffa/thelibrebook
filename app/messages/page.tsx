@@ -40,7 +40,7 @@ export default async function MessagesPage() {
         </div>
         <div className="tlb-right">
           <h1>Le fil</h1>
-          <p className="tlb-status">Les statuts de tout le monde, du plus récent au plus ancien. Sans algorithme.</p>
+          <p className="tlb-status">L'algorithme est ouvert.</p>
 
           <MessageComposer canPost={Boolean(userId) && status === "ok"} />
           {status !== "ok" && userId && (
