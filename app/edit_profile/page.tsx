@@ -15,6 +15,7 @@ export default async function EditProfilePage({ searchParams }: { searchParams: 
 
   return (
     <TlbShell logged>
+      <div className="tlb-page">
         <div className="tlb-left">
           <h2>Navigation</h2>
           <div className="tlb-info">
