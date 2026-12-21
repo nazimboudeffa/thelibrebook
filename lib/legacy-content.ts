@@ -2116,7 +2116,7 @@ export const legacyContent: Record<string, string> = {
                                                                 <tbody>
                                                                   <tr>
                                                                     <td>Thelibrebook respects the intellectual property rights of others. If you believe your work has been copied in a way that constitutes copyright infringement or are aware of any
-                                                                      infringing material on the Web site, please contact us at info@thelibrebook.com and provide us with the following information: an electronic or physical signature of the person
+                                                                      infringing material on the Web site, please contact us and provide us with the following information: an electronic or physical signature of the person
                                                                       authorized to act on behalf of the owner of the copyright interest; a description of the copyrighted work that you claim has been infringed; a description of where the material
                                                                       that you claim is infringing is located on the Web site; your address, telephone number, and email address; a written statement by you that you have a good faith belief that the
                                                                       disputed use is not authorized by the copyright owner, its agent, or the law; a statement by you, made under penalty of perjury, that the above information in your notice is
@@ -2370,7 +2370,7 @@ export const legacyContent: Record<string, string> = {
                                                                                 <table width="95%" cellspacing="0" cellpadding="2" border="0">
                                                                                   <tbody>
                                                                                     <tr>
-                                                                                      <td>Please <a href="/contact">contact us</a> with any questions regarding
+                                                                                      <td>Please contact us with any questions regarding
                                                                                         this agreement.
                                                                                         <br>&nbsp;</td>
                                                                                     </tr>
@@ -2574,7 +2574,7 @@ export const legacyContent: Record<string, string> = {
                                               the event that we learn
                                               that we have collected personal information from a child under age 13 without verification of parental consent, we will delete that information as quickly as possible. If you believe that we might have
                                               any information from or about
-                                              a child under 13, please contact us at: <a href="mailto:info@facebook.com">info@facebook.com</a>.
+                                              a child under 13, please contact us.
                                             </td>
                                           </tr>
                                         </tbody>
@@ -2677,7 +2677,7 @@ export const legacyContent: Record<string, string> = {
                                             <td><a name="10"></a>
                                               <h4>Security</h4><br><br>Facebook takes appropriate precautions to protect our users' information. Your account information is located on a secured server behind a firewall. Because email is not
                                               recognized as a secure medium of
-                                              communication, we request that you do not send private information to us by email. If you have any questions about the security of Facebook Web Site, please <a href="/contact">contact us</a>.
+                                              communication, we request that you do not send private information to us by email. If you have any questions about the security of Facebook Web Site, please contact us.
                                             </td>
                                           </tr>
                                         </tbody>
@@ -2697,7 +2697,7 @@ export const legacyContent: Record<string, string> = {
                                         <tbody>
                                           <tr>
                                             <td><a name="12"></a>
-                                              <h4>Contacting the Web Site</h4><br><br>If you have any questions about this privacy policy, please <a href="/contact">contact us</a>.
+                                              <h4>Contacting the Web Site</h4><br><br>If you have any questions about this privacy policy, please contact us.
                                             </td>
                                           </tr>
                                         </tbody>
