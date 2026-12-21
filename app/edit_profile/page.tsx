@@ -25,7 +25,8 @@ export default async function EditProfilePage({ searchParams }: { searchParams: 
           </div>
         </div>
         <div className="tlb-right">
-          <h1>Modifier le profil</h1>
+          <h1>Modifier le profil{session.user.email ? ` : ${session.user.email}` : ""}</h1>
+          <p className="tlb-quota">C&apos;est le profil de cette adresse email, visible seulement par toi ici.</p>
           <form className="tlb-status-box" action={updateProfileAction}>
             {error === "handle" && <p>Username invalide : 2 à 20 caractères, lettres minuscules, chiffres et underscore.</p>}
             {error === "taken" && <p>Ce username est déjà pris.</p>}
