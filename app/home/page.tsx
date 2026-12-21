@@ -1,13 +1,11 @@
-import { LegacyShell } from "@/components/legacy-shell";
-import { LoggedLeftPanel } from "@/components/left-panels";
-import { LegacyContent } from "@/components/static-page";
+import { redirect } from "next/navigation";
+import { auth } from "@/auth";
 
 export const dynamic = "force-dynamic";
 
-export default function Page() {
-  return (
-    <LegacyShell logged leftPanel={<LoggedLeftPanel />}>
-      <LegacyContent name="home" />
-    </LegacyShell>
-  );
+// Après le lien magique, on arrive sur son profil, comme en 2005.
+// /home reste un raccourci : connecté vers le profil, sinon vers le login.
+export default async function Page() {
+  const session = await auth();
+  redirect(session?.user?.id ? "/profile" : "/login");
 }

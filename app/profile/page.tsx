@@ -5,5 +5,6 @@ export const dynamic = "force-dynamic";
 
 export default async function ProfileIndex() {
   const session = await auth();
-  redirect(`/profile/${session?.user?.id ?? "3"}`);
+  if (!session?.user?.id) redirect("/login");
+  redirect(`/profile/${session.user.id}`);
 }

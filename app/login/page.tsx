@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { LegacyPanel, LegacyShell } from "@/components/legacy-shell";
 import { sendMagicLinkAction } from "@/actions/auth";
+import { redirect } from "next/navigation";
+import { auth } from "@/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -31,6 +33,8 @@ function LoginLeftPanel() {
 
 export default async function LoginPage({ searchParams }: Props) {
   const { sent, error } = await searchParams;
+  const session = await auth().catch(() => null);
+  if (session?.user?.id) redirect("/profile");
 
   return (
     <LegacyShell leftPanel={<LoginLeftPanel />}>

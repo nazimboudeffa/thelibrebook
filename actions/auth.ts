@@ -18,7 +18,7 @@ export async function sendMagicLinkAction(formData: FormData) {
     const result = await signIn("nodemailer", {
       email,
       redirect: false,
-      callbackUrl: "/home",
+      callbackUrl: "/profile",
     });
     failed = Boolean(result && typeof result === "object" && "error" in result && result.error);
   } catch {
