@@ -1,35 +1,12 @@
 import Link from "next/link";
-import { LegacyPanel, LegacyShell } from "@/components/legacy-shell";
-import { sendMagicLinkAction } from "@/actions/auth";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
+import { sendMagicLinkAction } from "@/actions/auth";
+import { TlbShell } from "@/components/tlb-shell";
 
 export const dynamic = "force-dynamic";
 
-type Props = {
-  searchParams: Promise<{ sent?: string; error?: string }>;
-};
-
-function LoginLeftPanel() {
-  return (
-    <table className="dashedtable" width="100%" cellSpacing="0" cellPadding="2">
-      <tbody>
-        <tr>
-          <td align="right">
-            <div style={{ textAlign: "center" }}>
-              <p>
-                <Link href="/">[ main ]</Link>
-              </p>
-              <p>
-                <Link href="/login">[ login ]</Link>
-              </p>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  );
-}
+type Props = { searchParams: Promise<{ sent?: string; error?: string }> };
 
 export default async function LoginPage({ searchParams }: Props) {
   const { sent, error } = await searchParams;
@@ -37,44 +14,42 @@ export default async function LoginPage({ searchParams }: Props) {
   if (session?.user?.id) redirect("/profile");
 
   return (
-    <LegacyShell leftPanel={<LoginLeftPanel />}>
-      <LegacyPanel title="Login">
-        <p className="medium">
-          Connexion par lien magique : saisissez votre email, nous vous envoyons un lien.
-        </p>
-        <form action={sendMagicLinkAction}>
-          <table cellSpacing="0" cellPadding="2" border={0}>
-            <tbody>
-              <tr>
-                <td>Email:</td>
-                <td>
-                  <input
-                    placeholder="vous@exemple.com"
-                    type="email"
-                    className="inputtext"
-                    name="email"
-                    size={30}
-                    required
-                  />
-                </td>
-              </tr>
-              <tr style={{ height: 7 }}>
-                <td />
-                <td />
-              </tr>
-            </tbody>
-          </table>
-          <input type="submit" value="Login" className="inputsubmit" name="submit" />
-        </form>
-        {sent && (
-          <p className="blue">Lien magique envoyé. Vérifiez votre boîte mail (et les spams).</p>
-        )}
-        {error && (
-          <p className="medium">
-            Impossible d&apos;envoyer le lien. Vérifiez l&apos;email et la configuration SMTP.
+    <TlbShell logged={false}>
+      <div className="tlb-page">
+        <div className="tlb-left">
+          <h2>Navigation</h2>
+          <div className="tlb-info">
+            <div><Link href="/">Accueil</Link></div>
+            <div><Link href="/messages">Le fil</Link></div>
+            <div><Link href="/friends">Les amis</Link></div>
+          </div>
+          <h2>Le fil oublie</h2>
+          <div className="tlb-info">
+            <div>140 caractères, 1 message par jour, 140 messages présents maximum.</div>
+          </div>
+        </div>
+
+        <div className="tlb-right">
+          <h1>Connexion</h1>
+          <p className="tlb-status">
+            Pas de mot de passe : saisis ton email, on t&apos;envoie un lien magique,
+            et tu arrives directement sur ton profil.
           </p>
-        )}
-      </LegacyPanel>
-    </LegacyShell>
+
+          <form className="tlb-status-box" action={sendMagicLinkAction}>
+            <div>Email :</div>
+            <input type="email" name="email" placeholder="vous@exemple.com" required style={{ width: "70%" }} />{" "}
+            <button className="tlb-btn" type="submit">Recevoir le lien</button>
+            <div className="tlb-quota">
+              En continuant, tu acceptes les <Link href="/terms">conditions</Link> et la{" "}
+              <Link href="/policy">politique de confidentialité</Link>.
+            </div>
+          </form>
+
+          {sent && <p className="tlb-status">Lien magique envoyé. Vérifie ta boîte mail, et les spams.</p>}
+          {error && <p className="tlb-status">Impossible d&apos;envoyer le lien. Vérifie l&apos;email.</p>}
+        </div>
+      </div>
+    </TlbShell>
   );
 }
