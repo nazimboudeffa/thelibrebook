@@ -325,3 +325,6 @@ body {
 
 .tlb-logout { background: none; border: none; color: #dbe4f5; margin-left: 14px; font: inherit; cursor: pointer; padding: 0; }
 .tlb-logout:hover { text-decoration: underline; }
+.tlb-friends { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 6px 2px; }
+.tlb-friend { text-align: center; }
+.tlb-friend .tlb-ava { margin: 0 auto 4px; }
