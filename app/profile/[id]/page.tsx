@@ -33,7 +33,7 @@ export default async function ProfilePage({ params }: Props) {
         <div className="tlb-bar-in">
           <span className="tlb-logo">the libre book</span>
           <nav>
-            <Link href="/messages">Accueil</Link>
+            <Link href="/">Accueil</Link>
             <Link href="/profile">Profil</Link>
             <Link href="/friends">Amis</Link>
             <Link href="/messages">Messages</Link>
