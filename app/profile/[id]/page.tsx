@@ -48,7 +48,7 @@ export default async function ProfilePage({ params }: Props) {
 
       <div className="tlb-page">
         <div className="tlb-left">
-          <div className="tlb-photo">{firstName.charAt(0).toUpperCase()}</div>
+          <img className="tlb-photo" src="/default.svg" alt={user.name} />
           <h2>Informations</h2>
           <div className="tlb-info">
             {user.home_town && <div><b>Ville :</b> {user.home_town}</div>}
@@ -57,15 +57,9 @@ export default async function ProfilePage({ params }: Props) {
             {user.interests && <div><b>Centres d&apos;intérêt :</b> {user.interests}</div>}
             {user.member_since && <div><b>Membre :</b> depuis {user.member_since}</div>}
           </div>
-          <h2>Navigation</h2>
+          <h2>Le fil oublie</h2>
           <div className="tlb-info">
-            <div><Link href="/">Accueil</Link></div>
-            <div><Link href="/profile">Mon profil</Link></div>
-            <div><Link href="/messages">Le fil</Link></div>
-          </div>
-          <h2>Abonnements</h2>
-          <div className="tlb-info">
-            <div>7 profils suivis maximum, comme sur Social140.</div>
+            <div>140 messages présents maximum. Les plus anciens s&apos;effacent.</div>
           </div>
         </div>
 
@@ -92,7 +86,7 @@ export default async function ProfilePage({ params }: Props) {
           {posts.length === 0 && <p>Aucun message pour le moment.</p>}
           {posts.map((post) => (
             <div className="tlb-wall-post" key={post.id}>
-              <div className="tlb-ava">{post.author.name.charAt(0).toUpperCase()}</div>
+              <img className="tlb-ava" src="/default.svg" alt="" />
               <div>
                 <span className="tlb-who">{post.author.name}</span> est…
                 <div>{post.content}</div>

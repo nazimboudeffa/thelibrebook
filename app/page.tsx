@@ -24,16 +24,12 @@ export default async function Page() {
         <div className="tlb-left">
           {logged ? (
             <>
-              <h2>Navigation</h2>
+              <h2>Bienvenue</h2>
               <div className="tlb-info">
-                <div><Link href="/">Accueil</Link></div>
                 <div><Link href="/profile">Mon profil</Link></div>
                 <div><Link href="/messages">Le fil</Link></div>
+                <div><Link href="/friends">Mes amis</Link></div>
               </div>
-              <h2>Abonnements</h2>
-              <div className="tlb-info">
-                <div>7 profils suivis maximum, comme sur Social140.</div>
-              </div> 
             </>
           ) : (
             <>
@@ -63,7 +59,7 @@ export default async function Page() {
           {posts.length === 0 && <p>Aucun message pour le moment.</p>}
           {posts.slice(0, 7).map((post) => (
             <div className="tlb-wall-post" key={post.id}>
-              <div className="tlb-ava">{post.author.name.charAt(0).toUpperCase()}</div>
+              <img className="tlb-ava" src="/default.svg" alt="" />
               <div>
                 <span className="tlb-who">{post.author.name}</span> est…
                 <div>{post.content}</div>

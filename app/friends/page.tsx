@@ -34,7 +34,7 @@ export default async function FriendsPage() {
           <div className="tlb-friends">
             {members.map((member) => (
               <div className="tlb-friend" key={member.id}>
-                <div className="tlb-ava">{member.name.charAt(0).toUpperCase()}</div>
+                <img className="tlb-ava" src="/default.svg" alt="" />
                 <Link href={`/profile/${member.id}`}>{member.name}</Link>
                 {member.school && <div className="tlb-when">{member.school}</div>}
               </div>
