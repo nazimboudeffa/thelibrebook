@@ -328,3 +328,15 @@ body {
 .tlb-friends { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 6px 2px; }
 .tlb-friend { text-align: center; }
 .tlb-friend .tlb-ava { margin: 0 auto 4px; }
+
+/* Responsive : colonne de gauche en haut, droite en bas sur petit écran */
+@media (max-width: 640px) {
+  .tlb-page { display: block; }
+  .tlb-left, .tlb-right { width: auto; }
+  .tlb-left { border-right: none; border-bottom: 1px solid #d8dfea; }
+  .tlb-bar { flex-wrap: wrap; height: auto; padding: 6px 10px; gap: 4px 10px; }
+  .tlb-links { flex-wrap: wrap; }
+  .tlb-friend { width: 45%; }
+  .tlb-photo { width: 96px; height: 96px; font-size: 40px; }
+  .tlb-status-box input, .tlb-status-box textarea { width: 95% !important; box-sizing: border-box; }
+}
