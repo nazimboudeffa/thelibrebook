@@ -30,7 +30,7 @@ export default async function EditProfilePage({ searchParams }: { searchParams: 
             {error === "handle" && <p>Username invalide : 2 à 20 caractères, lettres minuscules, chiffres et underscore.</p>}
             {error === "taken" && <p>Ce username est déjà pris.</p>}
             <div>Username (@) :</div>
-            <input name="handle" defaultValue={user?.screenname ?? ""} placeholder="nazimleduc" style={{ width: "70%" }} />
+            <input name="handle" defaultValue={user?.screenname ?? ""} placeholder="user_xxxxxx" style={{ width: "70%" }} />
             <div className="tlb-quota">2 à 20 caractères, minuscules, chiffres et underscore. Unique.</div>
             <div style={{ marginTop: 8 }}>Nom :</div>
             <input name="name" defaultValue={user?.name ?? ""} required style={{ width: "70%" }} />
