@@ -57,9 +57,15 @@ export default async function ProfilePage({ params }: Props) {
             {user.interests && <div><b>Centres d&apos;intérêt :</b> {user.interests}</div>}
             {user.member_since && <div><b>Membre :</b> depuis {user.member_since}</div>}
           </div>
-          <h2>Le fil oublie</h2>
+          <h2>Navigation</h2>
           <div className="tlb-info">
-            <div>140 messages présents maximum. Les plus anciens s&apos;effacent.</div>
+            <div><Link href="/">Accueil</Link></div>
+            <div><Link href="/profile">Mon profil</Link></div>
+            <div><Link href="/messages">Le fil</Link></div>
+          </div>
+          <h2>Abonnements</h2>
+          <div className="tlb-info">
+            <div>7 profils suivis maximum, comme sur Social140.</div>
           </div>
         </div>
 

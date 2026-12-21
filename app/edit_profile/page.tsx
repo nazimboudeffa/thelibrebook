@@ -15,13 +15,16 @@ export default async function EditProfilePage({ searchParams }: { searchParams: 
 
   return (
     <TlbShell logged>
-      <div className="tlb-page">
         <div className="tlb-left">
           <h2>Navigation</h2>
           <div className="tlb-info">
             <div><Link href="/">Accueil</Link></div>
             <div><Link href="/profile">Mon profil</Link></div>
             <div><Link href="/messages">Le fil</Link></div>
+          </div>
+          <h2>Abonnements</h2>
+          <div className="tlb-info">
+            <div>7 profils suivis maximum, comme sur Social140.</div>
           </div>
         </div>
         <div className="tlb-right">

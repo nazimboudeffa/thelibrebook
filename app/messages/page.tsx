@@ -26,18 +26,7 @@ export default async function MessagesPage() {
   return (
     <TlbShell logged={Boolean(userId)}>
       <div className="tlb-page">
-        <div className="tlb-left">
-          <h2>Navigation</h2>
-          <div className="tlb-info">
-            <div><Link href="/">Accueil</Link></div>
-            <div><Link href="/profile">Mon profil</Link></div>
-            <div><Link href="/friends">Mes amis</Link></div>
-          </div>
-          <h2>Le fil oublie</h2>
-          <div className="tlb-info">
-            <div>140 caractères, 1 message par jour, 140 messages présents maximum.</div>
-          </div>
-        </div>
+
 
         <div className="tlb-right">
           <h1>Le fil</h1>
