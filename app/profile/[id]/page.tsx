@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { auth } from "@/auth";
-import { createPostAction } from "@/actions/social";
 import { getPostsByAuthor } from "@/lib/feed";
 import { getUserById } from "@/lib/users";
 import type { FeedPost } from "@/lib/types";
@@ -60,11 +59,12 @@ export default async function ProfilePage({ params }: Props) {
               </div>
             </div>
           </div>
-          <h1>Le fil</h1>
-          <p className="tlb-status">Les dernières nouvelles du réseau.</p>
-
-          <MessageComposer canPost={status === "ok"} />
-          {status !== "ok" && (
+          <h1>Le Mur</h1>
+          {isMe && <MessageComposer canPost={status === "ok"} />}
+          {!logged && (
+            <p className="tlb-status"><Link href="/login">Connectez-vous</Link> pour publier, commenter ou aimer.</p>
+          )}
+          {logged && status !== "ok" && (
             <p className="tlb-status">
               {status === "daily-limit"
                 ? "Vous avez déjà publié votre message ou commentaire du jour (réinitialisation à minuit UTC)."
@@ -77,7 +77,7 @@ export default async function ProfilePage({ params }: Props) {
 
           <ShowMore>
             {posts.map((post) => (
-              <PostCard key={post.id} post={post} currentUserId={userId} canComment={status === "ok"} />
+              <PostCard key={post.id} post={post} currentUserId={userId} canComment={logged && status === "ok"} />
             ))}
           </ShowMore>
         </div>
