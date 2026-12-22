@@ -3,6 +3,7 @@ import Nodemailer from "next-auth/providers/nodemailer";
 import { MongoDBAdapter } from "@auth/mongodb-adapter";
 import { client, DB_NAME } from "@/lib/mongodb";
 import { assignRandomUsername } from "@/lib/username";
+import { MAX_USERS } from "@/lib/constants";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: MongoDBAdapter(client, { databaseName: DB_NAME }),
@@ -37,6 +38,23 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
   },
   callbacks: {
+    async signIn({ user, profile }) {
+      const email = (user.email ?? profile?.email ?? "").toString().trim().toLowerCase();
+      if (!email) return false;
+
+      const db = client.db(DB_NAME);
+      const existing = await db.collection("users").findOne(
+        { email },
+        { projection: { _id: 1 } },
+      );
+      if (existing) return true;
+
+      const usersCount = await db.collection("users").countDocuments();
+      if (usersCount >= MAX_USERS) {
+        return "/login?error=max_users";
+      }
+      return true;
+    },
     async session({ session, user }) {
       if (session.user) {
         session.user.id = user.id;

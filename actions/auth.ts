@@ -1,17 +1,28 @@
-"use server";
+﻿"use server";
 
 import { redirect } from "next/navigation";
+import { MAX_USERS } from "@/lib/constants";
 
 function cleanString(value: FormDataEntryValue | null): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
 export async function sendMagicLinkAction(formData: FormData) {
-  const email = cleanString(formData.get("email"));
+  const email = cleanString(formData.get("email")).toLowerCase();
   if (!email) redirect("/login?error=1");
 
   // Import différé : la configuration Auth.js (et sa connexion MongoDB)
   // n'est chargée qu'au moment où le formulaire est réellement soumis.
+  const { client, DB_NAME } = await import("@/lib/mongodb");
+  const db = client.db(DB_NAME);
+  const existing = await db.collection("users").findOne({ email }, { projection: { _id: 1 } });
+  if (!existing) {
+    const usersCount = await db.collection("users").countDocuments();
+    if (usersCount >= MAX_USERS) {
+      redirect("/login?error=max_users");
+    }
+  }
+
   const { signIn } = await import("@/auth");
   let failed = false;
   try {

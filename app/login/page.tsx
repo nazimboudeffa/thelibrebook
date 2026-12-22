@@ -1,8 +1,9 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { sendMagicLinkAction } from "@/actions/auth";
 import { TlbShell } from "@/components/tlb-shell";
+import { MAX_USERS } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
@@ -47,7 +48,14 @@ export default async function LoginPage({ searchParams }: Props) {
           </form>
 
           {sent && <p className="tlb-status">Lien magique envoyé. Vérifie ta boîte mail, et les spams.</p>}
-          {error && <p className="tlb-status">Impossible d&apos;envoyer le lien. Vérifie l&apos;email.</p>}
+          {error === "max_users" && (
+            <p className="tlb-status">
+              Les inscriptions sont temporairement fermées : le nombre maximum de comptes ({MAX_USERS}) a été atteint.
+            </p>
+          )}
+          {error && error !== "max_users" && (
+            <p className="tlb-status">Impossible d&apos;envoyer le lien. Vérifie l&apos;email.</p>
+          )}
         </div>
       </div>
     </TlbShell>
