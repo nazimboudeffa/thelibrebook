@@ -14,23 +14,16 @@ export default async function Page() {
           {logged ? <TlbLeftNav /> : <TlbLoginPanel />}
         </div>
         <main className="tlb-right tlb-about-content">
-          <h1>About Thelibrebook</h1>
+          <h1>About thelibrebook</h1>
           <p>[ About ]</p>
 
           <h2>The Project</h2>
           <p>
-            Thelibrebook is an online directory that connects people through
-            social networks at colleges and universities.
+            thelibrebook is an online directory that connects people through
+            social networks.
           </p>
 
           <h2>The People</h2>
-          <div className="tlb-info">
-            <div><b>Mark Zuckerberg</b> Founder.</div>
-            <div><b>Dustin Moskovitz</b> Destroyer.</div>
-            <div><b>Andrew McCollum</b> Lockbox.</div>
-            <div><b>Chris Hughes</b> Pressguy.</div>
-          </div>
-
           <p>
             <a href="https://codewithadu.de">codewithadu.de</a>
           </p>
