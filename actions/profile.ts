@@ -4,6 +4,7 @@ import { ObjectId } from "mongodb";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { getDb } from "@/lib/mongodb";
+import { isUsernameReserved } from "@/lib/reserved-usernames";
 
 function clean(value: FormDataEntryValue | null, max = 80): string {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -23,10 +24,10 @@ export async function updateProfileAction(formData: FormData) {
   };
   if (!update.name) redirect("/edit_profile?error=1");
 
-  const handle = clean(formData.get("handle"), 20).toLowerCase();
-  const reserved = ["admin","super-admin","login","logout","profile","messages","friends","about","terms","policy","api","thelibrebook","social140"];
-  if (handle && (!/^[a-z0-9_]{2,20}$/.test(handle) || reserved.includes(handle))) {
-    redirect("/edit_profile?error=handle");
+  const handle = clean(formData.get("handle"), 20).replace(/^@+/, "").toLowerCase();
+  if (handle) {
+    if (!/^[a-z0-9_]{2,20}$/.test(handle)) redirect("/edit_profile?error=handle");
+    if (isUsernameReserved(handle)) redirect("/edit_profile?error=reserved");
   }
 
   const db = await getDb();

@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { updateProfileAction } from "@/actions/profile";
@@ -39,10 +39,11 @@ export default async function EditProfilePage({ searchParams }: { searchParams: 
           <p className="tlb-quota">C&apos;est le profil de cette adresse email, visible seulement par toi ici.</p>
           <form className="tlb-status-box" action={updateProfileAction}>
             {error === "handle" && <p>Username invalide : 2 à 20 caractères, lettres minuscules, chiffres et underscore.</p>}
+            {error === "reserved" && <p>Ce nom d&apos;utilisateur est réservé, choisissez-en un autre.</p>}
             {error === "taken" && <p>Ce username est déjà pris.</p>}
             <div>Username (@) :</div>
             <input name="handle" defaultValue={user?.screenname ?? ""} placeholder="user_xxxxxx" style={{ width: "70%" }} />
-            <div className="tlb-quota">2 à 20 caractères, minuscules, chiffres et underscore. Unique.</div>
+            <div className="tlb-quota">2 à 20 caractères, minuscules, chiffres et underscore. Unique et non réservé.</div>
             <div style={{ marginTop: 8 }}>Nom :</div>
             <input name="name" defaultValue={user?.name ?? ""} required style={{ width: "70%" }} />
             <div style={{ marginTop: 8 }}>Ville :</div>
