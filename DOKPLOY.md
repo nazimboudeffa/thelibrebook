@@ -27,7 +27,14 @@ les données entre les redéploiements.
    EMAIL_SERVER=<smtp://utilisateur:motdepasse@serveur:587>
    EMAIL_FROM=Thelibrebook <no-reply@thelibrebook.com>
    EMAIL_MAX_AGE=600
+   DOMAIN=thelibrebook.com
+   APP_NAME=thelibrebook
+   DB_NAME=thelibrebook
    ```
+   `DOMAIN`, `APP_NAME` et `DB_NAME` rendent le compose générique :
+   pour un autre site, changer ces trois variables suffit, le routage,
+   le certificat et la redirection www suivent. Sans elles, les valeurs
+   par défaut sont celles de The Libre Book.
    `MONGODB_URI` et `MONGODB_DB` sont déjà dans le compose : l'application
    parle au service `mongo` du même compose, MongoDB n'est pas exposé dehors.
 5. **Deploy**. Le bouton **Preview Compose** montre le fichier final

@@ -1,3 +1,9 @@
+# Compose générique Next.js + MongoDB pour Dokploy.
+# Le domaine et le nom d'application viennent des variables
+# d'environnement Dokploy, avec des valeurs par défaut pour
+# The Libre Book. Pour un autre site, changer DOMAIN et APP_NAME
+# dans Dokploy suffit : routage, certificat et redirection
+# www -> domaine de base suivent automatiquement.
 services:
   app:
     build:
@@ -7,8 +13,8 @@ services:
     ports:
       - "3000"
     environment:
-      MONGODB_URI: mongodb://mongo:27017/thelibrebook
-      MONGODB_DB: thelibrebook
+      MONGODB_URI: mongodb://mongo:27017/${DB_NAME:-thelibrebook}
+      MONGODB_DB: ${DB_NAME:-thelibrebook}
       AUTH_SECRET: ${AUTH_SECRET}
       AUTH_URL: ${AUTH_URL:-https://thelibrebook.com}
       EMAIL_SERVER: ${EMAIL_SERVER}
@@ -22,14 +28,14 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=dokploy-network"
-      - "traefik.http.routers.thelibrebook.rule=Host(`thelibrebook.com`) || Host(`www.thelibrebook.com`)"
-      - "traefik.http.routers.thelibrebook.entrypoints=websecure"
-      - "traefik.http.routers.thelibrebook.tls.certresolver=letsencrypt"
-      - "traefik.http.routers.thelibrebook.middlewares=thelibrebook-www-redirect"
-      - "traefik.http.services.thelibrebook.loadbalancer.server.port=3000"
-      - "traefik.http.middlewares.thelibrebook-www-redirect.redirectregex.regex=^https://www\\.thelibrebook\\.com/(.*)"
-      - "traefik.http.middlewares.thelibrebook-www-redirect.redirectregex.replacement=https://thelibrebook.com/$${1}"
-      - "traefik.http.middlewares.thelibrebook-www-redirect.redirectregex.permanent=true"
+      - "traefik.http.routers.${APP_NAME:-thelibrebook}.rule=Host(`${DOMAIN:-thelibrebook.com}`) || Host(`www.${DOMAIN:-thelibrebook.com}`)"
+      - "traefik.http.routers.${APP_NAME:-thelibrebook}.entrypoints=websecure"
+      - "traefik.http.routers.${APP_NAME:-thelibrebook}.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.${APP_NAME:-thelibrebook}.middlewares=${APP_NAME:-thelibrebook}-www-redirect"
+      - "traefik.http.services.${APP_NAME:-thelibrebook}.loadbalancer.server.port=3000"
+      - "traefik.http.middlewares.${APP_NAME:-thelibrebook}-www-redirect.redirectregex.regex=^https://www\\.(.+)"
+      - "traefik.http.middlewares.${APP_NAME:-thelibrebook}-www-redirect.redirectregex.replacement=https://$${1}"
+      - "traefik.http.middlewares.${APP_NAME:-thelibrebook}-www-redirect.redirectregex.permanent=true"
 
   mongo:
     image: mongo:7
