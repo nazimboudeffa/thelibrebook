@@ -32,7 +32,11 @@ export async function sendMagicLinkAction(formData: FormData) {
       callbackUrl: "/",
     });
     failed = Boolean(result && typeof result === "object" && "error" in result && result.error);
-  } catch {
+    if (failed) {
+      console.error("[magic-link] signIn returned error:", (result as { error?: unknown }).error);
+    }
+  } catch (err) {
+    console.error("[magic-link] signIn failed:", err);
     failed = true;
   }
 

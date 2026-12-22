@@ -26,8 +26,7 @@ export function TlbShell({ logged, children }: { logged: boolean; children: Reac
       <div className="tlb-foot">
         <span>thelibrebook © 2026</span>
         <span>
-          <Link href="/about">À propos</Link> · <Link href="/terms">Conditions</Link> ·{" "}
-          <Link href="/policy">Confidentialité</Link>
+          <Link href="/about">À propos</Link> · <Link href="/terms">Conditions</Link> · <Link href="/privacy">Confidentialité</Link>
         </span>
       </div>
     </div>
