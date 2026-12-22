@@ -1,0 +1,48 @@
+# Déployer The Libre Book sur Dokploy (Docker Compose)
+
+Montage : l'application Next.js et MongoDB dans un seul service
+**Docker Compose** Dokploy (choisir « Docker Compose », pas « Stack » :
+Stack ne gère pas `build`). Même principe que cloudiste-static.
+Le bot (ménage de minuit UTC) viendra plus tard comme troisième service.
+
+| Fichier | Rôle |
+| --- | --- |
+| `Dockerfile` | image de l'application Next.js (port 3000) |
+| `docker-compose.yml` | services `app` + `mongo`, volume `mongo-data` |
+| `.dockerignore` | évite d'envoyer `node_modules`, `.next` et `.env` dans le build |
+
+La base démarre **vide** : aucun compte, aucun message. Les données de
+l'ancien déploiement ne sont pas migrées. Le volume `mongo-data` garde
+les données entre les redéploiements.
+
+## 1. Créer le service dans Dokploy
+
+1. Nouveau projet Dokploy, puis **Nouveau service** → **Docker Compose**.
+2. Connecter le dépôt `nazimboudeffa/thelibrebook`, branche `main`.
+3. Laisser le chemin du compose à `docker-compose.yml`.
+4. Onglet **Environment** : ajouter les variables (jamais dans le dépôt) :
+   ```text
+   AUTH_SECRET=<openssl rand -base64 32>
+   AUTH_URL=https://thelibrebook.com
+   EMAIL_SERVER=<smtp://utilisateur:motdepasse@serveur:587>
+   EMAIL_FROM=Thelibrebook <no-reply@thelibrebook.com>
+   EMAIL_MAX_AGE=600
+   ```
+   `MONGODB_URI` et `MONGODB_DB` sont déjà dans le compose : l'application
+   parle au service `mongo` du même compose, MongoDB n'est pas exposé dehors.
+5. **Deploy**. Le bouton **Preview Compose** montre le fichier final
+   généré par Dokploy (labels Traefik, réseau, volumes).
+6. Tester sur l'URL générée par Dokploy : page d'accueil, connexion par
+   lien magique, création du premier compte.
+7. Onglet **Domains** : ajouter `thelibrebook.com`, port **3000**,
+   activer le HTTPS. Basculer le DNS seulement quand le test est bon,
+   puis supprimer l'ancien déploiement.
+
+## 2. Vérifier
+
+```bash
+docker compose ps
+curl -I https://thelibrebook.com
+```
+
+Les deux services doivent être `Up`, et le site répondre en 200.
