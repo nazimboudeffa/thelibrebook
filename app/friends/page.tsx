@@ -1,5 +1,6 @@
 ﻿import Link from "next/link";
 import { auth } from "@/auth";
+import { redirect } from "next/navigation";
 import { TlbShell } from "@/components/tlb-shell";
 import { searchUsers } from "@/lib/search";
 import { TlbLoginPanel } from "@/components/tlb-login-panel";
@@ -9,11 +10,13 @@ export const dynamic = "force-dynamic";
 
 export default async function FriendsPage() {
   const session = await auth().catch(() => null);
+    const userId = session?.user?.id;
+    if (!userId) redirect("/login");
   const logged = Boolean(session?.user?.id);
   const members = await searchUsers("").catch(() => []);
 
   return (
-    <TlbShell logged={logged}>
+    <TlbShell logged={true}>
       <div className="tlb-page">
         <div className="tlb-left">
           {logged ? <TlbLeftNav /> : <TlbLoginPanel />}

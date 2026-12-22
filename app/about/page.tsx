@@ -1,6 +1,6 @@
 import { auth } from "@/auth";
 import { TlbLeftNav } from "@/components/tlb-left-nav";
-import { TlbLoginPanel } from "@/components/tlb-login-panel";
+import { TlbLeftNavAbout } from "@/components/tlb-left-nav-about";
 import { TlbShell } from "@/components/tlb-shell";
 
 export default async function Page() {
@@ -11,7 +11,7 @@ export default async function Page() {
     <TlbShell logged={logged}>
       <div className="tlb-page tlb-about-page">
         <div className="tlb-left">
-          {logged ? <TlbLeftNav /> : <TlbLoginPanel />}
+          {logged ? <TlbLeftNav /> : <TlbLeftNavAbout />}
         </div>
         <main className="tlb-right tlb-about-content">
           <h1>About thelibrebook</h1>

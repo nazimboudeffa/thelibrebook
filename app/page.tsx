@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+﻿import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { TlbShell } from "@/components/tlb-shell";
 import { MessageComposer } from "@/components/message-composer";
@@ -7,15 +7,14 @@ import { ShowMore } from "@/components/show-more";
 import { getFeed } from "@/lib/feed";
 import { getPostingStatus } from "@/lib/daily-limit";
 import type { FeedPost } from "@/lib/types";
-import { TlbLoginPanel } from "@/components/tlb-login-panel";
 import { TlbLeftNav } from "@/components/tlb-left-nav";
 
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
   const session = await auth().catch(() => null);
-  const logged = Boolean(session?.user?.id);
   const userId = session?.user?.id;
+  if (!userId) redirect("/login");
 
   let posts: FeedPost[] = [];
   let databaseError = false;
@@ -27,10 +26,10 @@ export default async function Page() {
   const status = await getPostingStatus(userId).catch(() => "ok" as const);
 
   return (
-    <TlbShell logged={logged}>
+    <TlbShell logged={true}>
       <div className="tlb-page">
         <div className="tlb-left">
-          {logged ? <TlbLeftNav /> : <TlbLoginPanel />}
+          <TlbLeftNav />
         </div>
 
         <div className="tlb-right">

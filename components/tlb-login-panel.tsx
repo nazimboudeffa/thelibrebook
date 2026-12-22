@@ -20,10 +20,6 @@ export function TlbLoginPanel({ sent, error }: Props) {
           required
           style={{ width: "92%" }}
         />
-        <div className="tlb-quota">
-          En continuant, tu acceptes les <Link href="/terms">conditions</Link> et la{" "}
-          <Link href="/policy">politique de confidentialité</Link>.
-        </div>
         <button className="tlb-btn" type="submit">Recevoir le lien</button>
       </form>
 
@@ -40,6 +36,11 @@ export function TlbLoginPanel({ sent, error }: Props) {
       {error && error !== "max_users" && (
         <p className="tlb-status">Impossible d&apos;envoyer le lien. Vérifie l&apos;email.</p>
       )}
+      
+      <div className="tlb-quota">
+        En continuant, tu acceptes les <Link href="/terms">conditions</Link> et la{" "}
+        <Link href="/policy">politique de confidentialité</Link>.
+      </div>
     </>
   );
 }

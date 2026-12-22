@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { getPostsByAuthor } from "@/lib/feed";
 import { getUserById } from "@/lib/users";
@@ -20,6 +21,7 @@ export default async function ProfilePage({ params }: Props) {
   const session = await auth().catch(() => null);
   const logged = Boolean(session?.user?.id);
   const userId = session?.user?.id;
+  if (!userId) redirect("/login");
   const { id } = await params;
   const user = await getUserById(id);
   if (!user) notFound();
@@ -36,7 +38,7 @@ export default async function ProfilePage({ params }: Props) {
   const status = await getPostingStatus(userId).catch(() => "ok" as const);
 
   return (
-    <TlbShell logged={logged}>
+    <TlbShell logged={true}>
       <div className="tlb-page">
         <div className="tlb-left">
           {logged ? <TlbLeftNav /> : <TlbLoginPanel />}
