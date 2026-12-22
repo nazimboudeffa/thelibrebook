@@ -8,6 +8,10 @@ import type { FeedPost } from "@/lib/types";
 import { TlbShell } from "@/components/tlb-shell";
 import { TlbLoginPanel } from "@/components/tlb-login-panel";
 import { TlbLeftNav } from "@/components/tlb-left-nav";
+import { MessageComposer } from "@/components/message-composer";
+import { ShowMore } from "@/components/show-more";
+import { PostCard } from "@/components/post-card";
+import { getPostingStatus } from "@/lib/daily-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -16,18 +20,21 @@ type Props = { params: Promise<{ id: string }> };
 export default async function ProfilePage({ params }: Props) {
   const session = await auth().catch(() => null);
   const logged = Boolean(session?.user?.id);
+  const userId = session?.user?.id;
   const { id } = await params;
   const user = await getUserById(id);
   if (!user) notFound();
   const isMe = session?.user?.id === id;
 
   let posts: FeedPost[] = [];
+  let databaseError = false;
   try {
     posts = await getPostsByAuthor(id, session?.user?.id);
   } catch {
-    posts = [];
+    databaseError = true;
   }
-  const firstName = user.name.split(" ")[0];
+
+  const status = await getPostingStatus(userId).catch(() => "ok" as const);
 
   return (
     <TlbShell logged={logged}>
@@ -53,35 +60,26 @@ export default async function ProfilePage({ params }: Props) {
               </div>
             </div>
           </div>
-          {posts[0] && <p className="tlb-status">{firstName} est {posts[0].content}</p>}
+          <h1>Le fil</h1>
+          <p className="tlb-status">Les dernières nouvelles du réseau.</p>
 
-          {isMe && (
-            <form className="tlb-status-box" action={createPostAction}>
-              <b>{firstName} est</b>{" "}
-              <input name="content" maxLength={140} placeholder="… (140 caractères maximum)" required />{" "}
-              <button className="tlb-btn" type="submit">Partager</button>
-              <div className="tlb-quota">
-                1 message par jour · prochain message demain à minuit UTC · {posts.length}/140 messages présents
-              </div>
-            </form>
+          <MessageComposer canPost={status === "ok"} />
+          {status !== "ok" && (
+            <p className="tlb-status">
+              {status === "daily-limit"
+                ? "Vous avez déjà publié votre message ou commentaire du jour (réinitialisation à minuit UTC)."
+                : "Vous avez atteint la limite de 140 publications et commentaires au total."}
+            </p>
           )}
-
           <h2>Le mur</h2>
-          {posts.length === 0 && <p>Aucun message pour le moment.</p>}
-          {posts.map((post) => (
-            <div className="tlb-wall-post" key={post.id}>
-              <img className="tlb-ava" src="/default.svg" alt="" />
-              <div>
-                <span className="tlb-who">{post.author.name}</span> est…
-                <div>{post.content}</div>
-                <div className="tlb-when">{new Date(post.createdAt).toLocaleString("fr-FR")}</div>
-                <div className="tlb-acts">
-                  J&apos;aime{post.likesCount > 0 ? ` (${post.likesCount})` : ""} · Commenter
-                  {!isMe && <> · <Link href="/poke">Poke</Link></>}
-                </div>
-              </div>
-            </div>
-          ))}
+          {databaseError && <p className="tlb-status">Base de données indisponible pour le moment.</p>}
+          {posts.length === 0 && !databaseError && <p className="tlb-status">Aucun message pour le moment.</p>}
+
+          <ShowMore>
+            {posts.map((post) => (
+              <PostCard key={post.id} post={post} currentUserId={userId} canComment={status === "ok"} />
+            ))}
+          </ShowMore>
         </div>
       </div>
     </TlbShell>
