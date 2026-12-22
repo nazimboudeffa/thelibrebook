@@ -1,35 +1,41 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { updateProfileAction } from "@/actions/profile";
 import { TlbShell } from "@/components/tlb-shell";
 import { getUserById } from "@/lib/users";
+import { TlbLeftNav } from "@/components/tlb-left-nav";
+import { TlbLoginPanel } from "@/components/tlb-login-panel";
 
 export const dynamic = "force-dynamic";
 
 export default async function EditProfilePage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await searchParams;
   const session = await auth().catch(() => null);
-  if (!session?.user?.id) redirect("/login");
-  const user = await getUserById(session.user.id);
+  const logged = Boolean(session?.user?.id);
+  if (!logged) {
+    return (
+      <TlbShell logged={false}>
+        <div className="tlb-page">
+          <div className="tlb-left"><TlbLoginPanel /></div>
+          <div className="tlb-right">
+            <h1>Modifier le profil</h1>
+            <p className="tlb-status">Connecte-toi pour modifier ton profil.</p>
+          </div>
+        </div>
+      </TlbShell>
+    );
+  }
+  const user = await getUserById(session!.user!.id!);
 
   return (
     <TlbShell logged>
       <div className="tlb-page">
         <div className="tlb-left">
-          <h2>Navigation</h2>
-          <div className="tlb-info">
-            <div><Link href="/">Accueil</Link></div>
-            <div><Link href="/profile">Mon profil</Link></div>
-            <div><Link href="/messages">Le fil</Link></div>
-          </div>
-          <h2>Abonnements</h2>
-          <div className="tlb-info">
-            <div>7 profils suivis maximum, comme sur Social140.</div>
-          </div>
+          <TlbLeftNav />
         </div>
         <div className="tlb-right">
-          <h1>Modifier le profil{session.user.email ? ` : ${session.user.email}` : ""}</h1>
+          <h1>Modifier le profil{session?.user?.email ? ` : ${session.user.email}` : ""}</h1>
           <p className="tlb-quota">C&apos;est le profil de cette adresse email, visible seulement par toi ici.</p>
           <form className="tlb-status-box" action={updateProfileAction}>
             {error === "handle" && <p>Username invalide : 2 à 20 caractères, lettres minuscules, chiffres et underscore.</p>}

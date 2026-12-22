@@ -7,6 +7,8 @@ import { ShowMore } from "@/components/show-more";
 import { getFeed } from "@/lib/feed";
 import { getPostingStatus } from "@/lib/daily-limit";
 import type { FeedPost } from "@/lib/types";
+import { TlbLoginPanel } from "@/components/tlb-login-panel";
+import { TlbLeftNav } from "@/components/tlb-left-nav";
 
 export const dynamic = "force-dynamic";
 
@@ -20,18 +22,7 @@ export default async function Page() {
       <TlbShell logged={false}>
         <div className="tlb-page">
           <div className="tlb-left">
-            <h2>Le projet</h2>
-            <div className="tlb-info">
-              <div><b>Règle</b> 140 caractères</div>
-              <div><b>Rythme</b> 1 message / jour</div>
-              <div><b>Réseau</b> 7 profils suivis</div>
-              <div><b>Mémoire</b> 140 messages max</div>
-            </div>
-            <p style={{ marginTop: 12 }}>
-              <Link className="tlb-btn" href="/login" style={{ display: "inline-block", textDecoration: "none" }}>
-                Se connecter
-              </Link>
-            </p>
+            <TlbLoginPanel />
           </div>
 
           <div className="tlb-right">
@@ -49,6 +40,13 @@ export default async function Page() {
               <div>1. Connecte-toi avec un lien magique reçu par email (pas de mot de passe).</div>
               <div>2. Écris un message de 140 caractères maximum.</div>
               <div>3. Suis jusqu&apos;à 7 profils pour garder un fil humain.</div>
+            </div>
+            <h2>Le projet</h2>
+            <div className="tlb-info">
+              <div><b>Règle</b> 140 caractères</div>
+              <div><b>Rythme</b> 1 message / jour</div>
+              <div><b>Réseau</b> 7 profils suivis</div>
+              <div><b>Mémoire</b> 140 messages max</div>
             </div>
           </div>
         </div>
@@ -69,16 +67,7 @@ export default async function Page() {
     <TlbShell logged={true}>
       <div className="tlb-page">
         <div className="tlb-left">
-          <h2>Navigation</h2>
-          <div className="tlb-info">
-            <div><Link href="/">Le fil</Link></div>
-            <div><Link href="/profile">Mon profil</Link></div>
-            <div><Link href="/friends">Mes amis</Link></div>
-          </div>
-          <h2>Le fil oublie</h2>
-          <div className="tlb-info">
-            <div>140 caractères, 1 message par jour, 140 messages présents maximum.</div>
-          </div>
+          <TlbLeftNav />
         </div>
 
         <div className="tlb-right">

@@ -1,28 +1,22 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { auth } from "@/auth";
 import { TlbShell } from "@/components/tlb-shell";
 import { searchUsers } from "@/lib/search";
+import { TlbLoginPanel } from "@/components/tlb-login-panel";
+import { TlbLeftNav } from "@/components/tlb-left-nav";
 
 export const dynamic = "force-dynamic";
 
 export default async function FriendsPage() {
   const session = await auth().catch(() => null);
+  const logged = Boolean(session?.user?.id);
   const members = await searchUsers("").catch(() => []);
 
   return (
-    <TlbShell logged={Boolean(session?.user?.id)}>
+    <TlbShell logged={logged}>
       <div className="tlb-page">
         <div className="tlb-left">
-          <h2>Navigation</h2>
-          <div className="tlb-info">
-            <div><Link href="/">Accueil</Link></div>
-            <div><Link href="/profile">Mon profil</Link></div>
-            <div><Link href="/messages">Le fil</Link></div>
-          </div>
-          <h2>Abonnements</h2>
-          <div className="tlb-info">
-            <div>7 profils suivis maximum, comme sur Social140.</div>
-          </div>
+          {logged ? <TlbLeftNav /> : <TlbLoginPanel />}
         </div>
 
         <div className="tlb-right">

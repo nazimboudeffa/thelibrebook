@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { auth } from "@/auth";
 import { TlbShell } from "@/components/tlb-shell";
 import { MessageComposer } from "@/components/message-composer";
@@ -7,12 +7,15 @@ import { ShowMore } from "@/components/show-more";
 import { getFeed } from "@/lib/feed";
 import { getPostingStatus } from "@/lib/daily-limit";
 import type { FeedPost } from "@/lib/types";
+import { TlbLeftNav } from "@/components/tlb-left-nav";
+import { TlbLoginPanel } from "@/components/tlb-login-panel";
 
 export const dynamic = "force-dynamic";
 
 export default async function MessagesPage() {
   const session = await auth().catch(() => null);
   const userId = session?.user?.id;
+  const logged = Boolean(userId);
 
   let posts: FeedPost[] = [];
   let databaseError = false;
@@ -24,33 +27,24 @@ export default async function MessagesPage() {
   const status = await getPostingStatus(userId).catch(() => "ok" as const);
 
   return (
-    <TlbShell logged={Boolean(userId)}>
+    <TlbShell logged={logged}>
       <div className="tlb-page">
-                <div className="tlb-left">
-          <h2>Navigation</h2>
-          <div className="tlb-info">
-            <div><Link href="/">Accueil</Link></div>
-            <div><Link href="/profile">Mon profil</Link></div>
-            <div><Link href="/messages">Le fil</Link></div>
-          </div>
-          <h2>Abonnements</h2>
-          <div className="tlb-info">
-            <div>7 profils suivis maximum, comme sur Social140.</div>
-          </div>
+        <div className="tlb-left">
+          {logged ? <TlbLeftNav /> : <TlbLoginPanel />}
         </div>
         <div className="tlb-right">
           <h1>Le fil</h1>
-          <p className="tlb-status">L'algorithme est ouvert.</p>
+          <p className="tlb-status">L&apos;algorithme est ouvert.</p>
 
-          <MessageComposer canPost={Boolean(userId) && status === "ok"} />
-          {status !== "ok" && userId && (
+          <MessageComposer canPost={logged && status === "ok"} />
+          {status !== "ok" && logged && (
             <p>
               {status === "daily-limit"
                 ? "Vous avez déjà publié votre message du jour (réinitialisation à minuit UTC)."
                 : "Vous avez atteint la limite totale de 140 messages."}
             </p>
           )}
-          {!userId && <p><Link href="/login">Se connecter</Link> pour publier ton statut du jour.</p>}
+          {!logged && <p><Link href="/login">Se connecter</Link> pour publier ton statut du jour.</p>}
           {databaseError && <p>Base de données indisponible pour le moment.</p>}
           {posts.length === 0 && !databaseError && <p>Aucun message pour le moment.</p>}
 

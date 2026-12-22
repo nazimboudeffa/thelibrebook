@@ -11,24 +11,23 @@ export function TlbShell({ logged, children }: { logged: boolean; children: Reac
             <Link href="/">thelibrebook</Link>
           </span>
           <nav>
-            <Link href="/">Accueil</Link>
             <Link href="/friends">Explorer</Link>
             {logged ? (
               <form action={logoutAction} style={{ display: "inline" }}>
-                <button type="submit" className="tlb-logout">Se dÃ©connecter</button>
+                <button type="submit" className="tlb-logout">Se déconnecter</button>
               </form>
             ) : (
-              <Link href="/login">Se connecter</Link>
+                <Link href="/login">Se connecter</Link>
             )}
           </nav>
         </div>
       </div>
       {children}
       <div className="tlb-foot">
-        <span>thelibrebook Â© 2026</span>
+        <span>thelibrebook © 2026</span>
         <span>
-          <Link href="/about">Ã€ propos</Link> Â· <Link href="/terms">Conditions</Link> Â·{" "}
-          <Link href="/policy">ConfidentialitÃ©</Link>
+          <Link href="/about">À propos</Link> · <Link href="/terms">Conditions</Link> ·{" "}
+          <Link href="/policy">Confidentialité</Link>
         </span>
       </div>
     </div>

@@ -6,6 +6,8 @@ import { getPostsByAuthor } from "@/lib/feed";
 import { getUserById } from "@/lib/users";
 import type { FeedPost } from "@/lib/types";
 import { TlbShell } from "@/components/tlb-shell";
+import { TlbLoginPanel } from "@/components/tlb-login-panel";
+import { TlbLeftNav } from "@/components/tlb-left-nav";
 
 export const dynamic = "force-dynamic";
 
@@ -29,14 +31,9 @@ export default async function ProfilePage({ params }: Props) {
 
   return (
     <TlbShell logged={logged}>
-    <div className="tlb-page">
+      <div className="tlb-page">
         <div className="tlb-left">
-          <div className="tlb-nav">
-            <h2>Navigation</h2>
-            <div><Link href="/profile">Mon profil</Link></div>
-            <div><Link href="/friends">Mes amis</Link></div>
-            <div><Link href="/messages">Mes messages</Link></div>
-          </div>
+          {logged ? <TlbLeftNav /> : <TlbLoginPanel />}
         </div>
 
         <div className="tlb-right">
