@@ -48,6 +48,12 @@ export default async function ProfilePage({ params }: Props) {
 
       <div className="tlb-page">
         <div className="tlb-left">
+          <div className="tlb-nav">
+            <div><Link href="/profile">Mon profil</Link>{isMe && <> · <Link href="/edit_profile">modifier</Link></>}</div>
+            <div><Link href="/friends">Mes amis</Link></div>
+            <div><Link href="/messages">Mes messages</Link></div>
+            <div><Link href="/">Accueil</Link></div>
+          </div>
           <img className="tlb-photo" src="/default.svg" alt={user.name} />
           <h2>Informations</h2>
           <div className="tlb-info">
@@ -102,7 +108,7 @@ export default async function ProfilePage({ params }: Props) {
       </div>
 
       <div className="tlb-foot">
-        <span>the libre book © 2026</span>
+        <span>the libre book © 2026 · une expérience personnelle de codewithadu.de</span>
         <span>
           <Link href="/about">À propos</Link> · <Link href="/terms">Conditions</Link> ·{" "}
           <Link href="/policy">Confidentialité</Link>
