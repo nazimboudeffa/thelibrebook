@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { createPostAction } from "@/actions/social";
-import { MAX_TEXT_LENGTH } from "@/lib/constants";
+import { MAX_TEXT_LENGTH, TOTAL_MESSAGE_LIMIT } from "@/lib/constants";
 import { charCount } from "@/lib/text";
 
 export function MessageComposer({ canPost }: { canPost: boolean }) {
@@ -11,64 +11,43 @@ export function MessageComposer({ canPost }: { canPost: boolean }) {
   const [isPending, startTransition] = useTransition();
 
   const count = charCount(content);
-  const tooLong = count > MAX_TEXT_LENGTH;
-  const disabled = !content.trim() || tooLong || isPending || !canPost;
+  const disabled = !content.trim() || count > MAX_TEXT_LENGTH || isPending || !canPost;
 
   return (
-    <table className="bordertable" width="100%" cellSpacing={0} cellPadding={2} border={0}>
-      <tbody>
-        <tr>
-          <td className="white" style={{ backgroundColor: "#3B5998" }}>
-            Write a message
-          </td>
-        </tr>
-        <tr>
-          <td>
-            {!canPost ? (
-              <p className="medium">
-                Connectez-vous pour publier. Limite : 1 message par jour, 140 caractères.
-              </p>
-            ) : (
-              <form
-                action={(formData) => {
-                  setError(null);
-                  startTransition(async () => {
-                    try {
-                      await createPostAction(formData);
-                      setContent("");
-                    } catch (err) {
-                      setError(err instanceof Error ? err.message : "Une erreur est survenue.");
-                    }
-                  });
-                }}
-              >
-                <textarea
-                  className="inputtext"
-                  name="content"
-                  value={content}
-                  onChange={(event) => setContent(event.target.value)}
-                  maxLength={280}
-                  rows={3}
-                  style={{ width: "95%", fontFamily: "tahoma,arial,sans-serif", fontSize: 12 }}
-                  placeholder="What's on your mind?"
-                />
-                <br />
-                <span className="medium">
-                  {count}/{MAX_TEXT_LENGTH}
-                </span>
-                &nbsp;
-                <input
-                  className="inputsubmit"
-                  type="submit"
-                  value={isPending ? "Sending..." : "Publish"}
-                  disabled={disabled}
-                />
-                {error && <p className="medium">{error}</p>}
-              </form>
-            )}
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <form
+      className="tlb-status-box tlb-composer"
+      action={(formData) => {
+        setError(null);
+        startTransition(async () => {
+          try {
+            await createPostAction(formData);
+            setContent("");
+          } catch (err) {
+            setError(err instanceof Error ? err.message : "Une erreur est survenue.");
+          }
+        });
+      }}
+    >
+      <label htmlFor="feed-content"><b>Quoi de neuf ?</b></label>
+      <textarea
+        id="feed-content"
+        name="content"
+        value={content}
+        onChange={(event) => setContent(event.target.value)}
+        rows={3}
+        placeholder="Partagez votre message…"
+        disabled={!canPost || isPending}
+      />
+      <div className="tlb-composer-controls">
+        <span className="tlb-quota">{count}/{MAX_TEXT_LENGTH} caractères</span>
+        <button className="tlb-btn" type="submit" disabled={disabled}>
+          {isPending ? "Publication…" : "Partager"}
+        </button>
+      </div>
+      <div className="tlb-quota">
+        1 publication ou commentaire par jour · réinitialisation à minuit UTC · {TOTAL_MESSAGE_LIMIT} messages au total
+      </div>
+      {error && <p className="tlb-error" role="alert">{error}</p>}
+    </form>
   );
 }

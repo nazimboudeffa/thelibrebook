@@ -15,12 +15,13 @@ export function ShowMore({ children }: { children: ReactNode[] }) {
       ))}
       {children.length > visibleCount && (
         <p style={{ textAlign: "center" }}>
-          <input
-            className="inputsubmit"
+          <button
+            className="tlb-btn"
             type="button"
-            value="Show more"
             onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
-          />
+          >
+            Voir plus
+          </button>
         </p>
       )}
     </>

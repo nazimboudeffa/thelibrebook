@@ -322,6 +322,28 @@ body {
 .tlb-who { font-weight: bold; }
 .tlb-when { color: #999; }
 .tlb-acts { margin-top: 4px; color: #3b5a8a; }
+.tlb-composer textarea, .tlb-comment-form input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  padding: 6px;
+  border: 1px solid #b6c3dd;
+  font: inherit;
+}
+.tlb-composer textarea { resize: vertical; }
+.tlb-composer-controls, .tlb-comment-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+.tlb-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.tlb-post-body { min-width: 0; flex: 1; }
+.tlb-post-content { margin: 5px 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.tlb-post-actions { display: flex; gap: 12px; }
+.tlb-action { padding: 0; border: 0; background: none; color: #3b5a8a; font: inherit; cursor: pointer; }
+.tlb-action:hover:not(:disabled) { text-decoration: underline; }
+.tlb-action:disabled { color: #888; cursor: not-allowed; }
+.tlb-comments { margin-top: 8px; background: #f7f9fd; }
+.tlb-comment { padding: 6px; border-top: 1px solid #e3e8f2; overflow-wrap: anywhere; }
+.tlb-comment-form { margin-top: 8px; }
+.tlb-error { color: #a52828; }
 .tlb-foot { width: 760px; max-width: 94vw; margin: 0 auto; border-top: 1px solid #dbe4f5; padding: 10px 0; color: #888; display: flex; justify-content: space-between; }
 
 .tlb-logout { background: none; border: none; color: #dbe4f5; margin-left: 14px; font: inherit; cursor: pointer; padding: 0; }
@@ -340,5 +362,6 @@ body {
   .tlb-friend { width: 45%; }
   .tlb-photo { width: 96px; height: 96px; font-size: 40px; }
   .tlb-status-box input, .tlb-status-box textarea { width: 95% !important; box-sizing: border-box; }
+  .tlb-status-box.tlb-composer textarea { width: 100% !important; }
 }
 .tlb-nav { margin-bottom: 10px; line-height: 1.7; }

@@ -72,22 +72,23 @@ export default async function Page() {
 
         <div className="tlb-right">
           <h1>Le fil</h1>
-          <p className="tlb-status">Quoi de neuf ? (140 caractères max, 1 message par jour)</p>
+          <p className="tlb-status">Les dernières nouvelles du réseau.</p>
 
           <MessageComposer canPost={status === "ok"} />
           {status !== "ok" && (
             <p className="tlb-status">
               {status === "daily-limit"
-                ? "Vous avez déjà publié votre message du jour (réinitialisation à minuit UTC)."
-                : "Vous avez atteint la limite totale de 140 messages."}
+                ? "Vous avez déjà publié votre message ou commentaire du jour (réinitialisation à minuit UTC)."
+                : "Vous avez atteint la limite de 140 publications et commentaires au total."}
             </p>
           )}
+          <h2>Le mur</h2>
           {databaseError && <p className="tlb-status">Base de données indisponible pour le moment.</p>}
           {posts.length === 0 && !databaseError && <p className="tlb-status">Aucun message pour le moment.</p>}
 
           <ShowMore>
             {posts.map((post) => (
-              <PostCard key={post.id} post={post} currentUserId={userId} />
+              <PostCard key={post.id} post={post} currentUserId={userId} canComment={status === "ok"} />
             ))}
           </ShowMore>
         </div>

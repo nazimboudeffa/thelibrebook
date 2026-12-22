@@ -40,17 +40,18 @@ export default async function MessagesPage() {
           {status !== "ok" && logged && (
             <p>
               {status === "daily-limit"
-                ? "Vous avez déjà publié votre message du jour (réinitialisation à minuit UTC)."
-                : "Vous avez atteint la limite totale de 140 messages."}
+                ? "Vous avez déjà publié votre message ou commentaire du jour (réinitialisation à minuit UTC)."
+                : "Vous avez atteint la limite de 140 publications et commentaires au total."}
             </p>
           )}
           {!logged && <p><Link href="/login">Se connecter</Link> pour publier ton statut du jour.</p>}
+          <h2>Le mur</h2>
           {databaseError && <p>Base de données indisponible pour le moment.</p>}
           {posts.length === 0 && !databaseError && <p>Aucun message pour le moment.</p>}
 
           <ShowMore>
             {posts.map((post) => (
-              <PostCard key={post.id} post={post} currentUserId={userId} />
+              <PostCard key={post.id} post={post} currentUserId={userId} canComment={logged && status === "ok"} />
             ))}
           </ShowMore>
         </div>
