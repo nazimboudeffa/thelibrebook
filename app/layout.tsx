@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Thelibrebook",
-  description: "An online directory that connects people through social networks at colleges.",
+  title: "thelibrebook",
+  description: "An online directory that connects people through social networks.",
   icons: { icon: "/images/favicon.ico" },
 };
 

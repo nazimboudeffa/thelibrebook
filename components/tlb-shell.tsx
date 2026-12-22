@@ -7,12 +7,12 @@ export function TlbShell({ logged, children }: { logged: boolean; children: Reac
     <div className="tlb">
       <div className="tlb-bar">
         <div className="tlb-bar-in">
-          <span className="tlb-logo">the libre book</span>
+          <span className="tlb-logo">
+            <Link href="/">thelibrebook</Link>
+          </span>
           <nav>
             <Link href="/">Accueil</Link>
-            <Link href="/profile">Profil</Link>
-            <Link href="/friends">Amis</Link>
-            <Link href="/messages">Messages</Link>
+            <Link href="/friends">Explorer</Link>
             {logged ? (
               <form action={logoutAction} style={{ display: "inline" }}>
                 <button type="submit" className="tlb-logout">Se déconnecter</button>
@@ -25,7 +25,7 @@ export function TlbShell({ logged, children }: { logged: boolean; children: Reac
       </div>
       {children}
       <div className="tlb-foot">
-        <span>the libre book © 2026</span>
+        <span>thelibrebook © 2026</span>
         <span>
           <Link href="/about">À propos</Link> · <Link href="/terms">Conditions</Link> ·{" "}
           <Link href="/policy">Confidentialité</Link>

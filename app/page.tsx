@@ -24,7 +24,7 @@ export default async function Page() {
         <div className="tlb-left">
           {logged ? (
             <>
-              <h2>Bienvenue</h2>
+              <h2>Navigation</h2>
               <div className="tlb-info">
                 <div><Link href="/profile">Mon profil</Link></div>
                 <div><Link href="/messages">Le fil</Link></div>
