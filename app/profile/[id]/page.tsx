@@ -54,19 +54,6 @@ export default async function ProfilePage({ params }: Props) {
             <div><Link href="/messages">Mes messages</Link></div>
             <div><Link href="/">Accueil</Link></div>
           </div>
-          <img className="tlb-photo" src="/default.svg" alt={user.name} />
-          <h2>Informations</h2>
-          <div className="tlb-info">
-            {user.home_town && <div><b>Ville :</b> {user.home_town}</div>}
-            {user.school && <div><b>École :</b> {user.school}</div>}
-            {user.screenname && <div><b>Username :</b> @{user.screenname}</div>}
-            {user.interests && <div><b>Centres d&apos;intérêt :</b> {user.interests}</div>}
-            {user.member_since && <div><b>Membre :</b> depuis {user.member_since}</div>}
-          </div>
-          <h2>Le fil oublie</h2>
-          <div className="tlb-info">
-            <div>140 messages présents maximum. Les plus anciens s&apos;effacent.</div>
-          </div>
         </div>
 
         <div className="tlb-right">
@@ -75,6 +62,19 @@ export default async function ProfilePage({ params }: Props) {
             <p><Link href="/edit_profile"><button className="tlb-btn" type="button">Modifier le profil</button></Link></p>
           )}
           {user.screenname && <p className="tlb-status">@{user.screenname}</p>}
+          <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+            <img className="tlb-photo" src="/default.svg" alt={user.name} />
+            <div>
+              <h2>Informations</h2>
+              <div className="tlb-info">
+                {user.home_town && <div><b>Ville :</b> {user.home_town}</div>}
+                {user.school && <div><b>École :</b> {user.school}</div>}
+                {user.screenname && <div><b>Username :</b> @{user.screenname}</div>}
+                {user.interests && <div><b>Centres d&apos;intérêt :</b> {user.interests}</div>}
+                {user.member_since && <div><b>Membre :</b> depuis {user.member_since}</div>}
+              </div>
+            </div>
+          </div>
           {posts[0] && <p className="tlb-status">{firstName} est {posts[0].content}</p>}
 
           {isMe && (
