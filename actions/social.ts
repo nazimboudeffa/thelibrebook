@@ -9,6 +9,7 @@ import { validateText } from "@/lib/text";
 import { pruneOldMessages } from "@/lib/retention";
 import { releaseDailyMessage, reserveDailyMessage } from "@/lib/daily-limit";
 import { isBlocked } from "@/lib/admin";
+import { cleanProfanity } from "@/lib/profanity";
 
 async function requireUserId() {
   const session = await auth();
@@ -33,7 +34,7 @@ function parseObjectId(value: unknown, label: string) {
 export async function createPostAction(formData: FormData) {
   const userId = await requireUserId();
   await requireNotBlocked(userId);
-  const content = validateText(formData.get("content"));
+  const content = cleanProfanity(validateText(formData.get("content")));
 
   await ensureIndexes();
   const db = await getDb();
@@ -60,7 +61,7 @@ export async function createCommentAction(formData: FormData) {
   const userId = await requireUserId();
   await requireNotBlocked(userId);
   const postId = parseObjectId(formData.get("postId"), "Post");
-  const content = validateText(formData.get("content"));
+  const content = cleanProfanity(validateText(formData.get("content")));
 
   await ensureIndexes();
   const db = await getDb();
