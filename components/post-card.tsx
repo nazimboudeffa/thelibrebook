@@ -82,7 +82,11 @@ export function PostCard({
           <div className="tlb-comments">
             {post.comments.map((item) => (
               <div className="tlb-comment" key={item.id}>
-                <b>{item.author.name}</b>{" "}
+                {item.author.id ? (
+                  <Link className="tlb-who" href={`/profile/${item.author.id}`}>{item.author.name}</Link>
+                ) : (
+                  <span className="tlb-who">{item.author.name}</span>
+                )}{" "}
                 <span className="tlb-when">{formatDate(item.createdAt)}</span>
                 <div className="tlb-post-content">{item.content}</div>
                 {currentUserId === item.author.id && (

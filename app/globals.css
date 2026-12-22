@@ -365,6 +365,7 @@ body {
   .tlb-status-box.tlb-composer textarea { width: 100% !important; }
 }
 .tlb-nav { margin-bottom: 10px; line-height: 1.7; }
+.tlb-nav > div { border-bottom: 1px solid #b6c3dd; }
 
 /* Page À propos : contenu propre à la page, responsive */
 .tlb-about-content { overflow-wrap: anywhere; }

@@ -59,7 +59,7 @@ export default async function ProfilePage({ params }: Props) {
               </div>
             </div>
           </div>
-          <h1>Le Mur</h1>
+          <h2>Le mur</h2>
           {isMe && <MessageComposer canPost={status === "ok"} />}
           {!logged && (
             <p className="tlb-status"><Link href="/login">Connectez-vous</Link> pour publier, commenter ou aimer.</p>
@@ -71,7 +71,6 @@ export default async function ProfilePage({ params }: Props) {
                 : "Vous avez atteint la limite de 140 publications et commentaires au total."}
             </p>
           )}
-          <h2>Le mur</h2>
           {databaseError && <p className="tlb-status">Base de données indisponible pour le moment.</p>}
           {posts.length === 0 && !databaseError && <p className="tlb-status">Aucun message pour le moment.</p>}
 
