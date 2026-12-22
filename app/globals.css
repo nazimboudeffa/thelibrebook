@@ -307,6 +307,21 @@ body {
 .tlb-page { width: 760px; max-width: 94vw; margin: 0 auto; padding: 14px 0 40px; display: flex; gap: 18px; }
 .tlb-page.tlb-login-page { width: 100%; max-width: none; min-height: calc(100vh - 72px); box-sizing: border-box; justify-content: center; align-items: center; padding: 24px; }
 .tlb-login-content { width: 380px; max-width: 100%; }
+.tlb-login-panel { border: 1px solid #3b5998; background: #fff; }
+.tlb .tlb-login-title { margin: 0; padding: 7px 10px; border: 0; background: #3b5998; color: #fff; font-size: 12px; }
+.tlb-login-body { padding: 18px; }
+.tlb-login-intro { margin: 0 0 8px; color: #3b5998; font-size: 13px; }
+.tlb-login-description { margin: 0 0 16px; line-height: 1.5; }
+.tlb-login-form { padding: 12px; border: 1px solid #d8dfea; background: #f7f9fd; }
+.tlb-login-form label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+.tlb-login-form input { display: block; box-sizing: border-box; width: 100%; padding: 6px; border: 1px solid #96a6c5; background: #fff; color: #333; font: inherit; }
+.tlb-login-form input:focus-visible { outline: 2px solid #3b5998; outline-offset: 1px; }
+.tlb-login-form .tlb-btn { margin-top: 10px; border-color: #8a9cc2 #243b68 #243b68 #8a9cc2; font-weight: bold; }
+.tlb-login-form .tlb-btn:hover { background: #4b67a0; }
+.tlb-login-message { margin: 12px 0 0; padding: 8px; border: 1px solid #b6c3dd; background: #f7f9fd; line-height: 1.4; }
+.tlb-login-error { border-color: #d3aaaa; background: #fff4f4; color: #a52828; }
+.tlb-login-terms { margin: 16px 0 0; color: #777; line-height: 1.5; }
+.tlb-login-terms a { text-decoration: underline; }
 .tlb-left { width: 200px; flex: none; }
 .tlb-right { flex: 1; min-width: 0; }
 .tlb-photo { width: 200px; height: 200px; background: #dbe4f5; border: 1px solid #b6c3dd; display: flex; align-items: center; justify-content: center; font-size: 64px; color: #39558c; }
