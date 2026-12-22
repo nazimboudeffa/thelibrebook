@@ -1,4 +1,4 @@
-﻿"use server";
+"use server";
 
 import { redirect } from "next/navigation";
 import { MAX_USERS } from "@/lib/constants";
@@ -29,7 +29,7 @@ export async function sendMagicLinkAction(formData: FormData) {
     const result = await signIn("nodemailer", {
       email,
       redirect: false,
-      callbackUrl: "/profile",
+      callbackUrl: "/",
     });
     failed = Boolean(result && typeof result === "object" && "error" in result && result.error);
   } catch {
