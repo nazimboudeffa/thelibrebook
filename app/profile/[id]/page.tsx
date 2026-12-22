@@ -45,7 +45,7 @@ export default async function ProfilePage({ params }: Props) {
         <div className="tlb-right">
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
             <img className="tlb-photo" src="/default.svg" alt={user.name} />
-            <div>
+            <div style={{ flex: "1 1 200px", minWidth: 0, overflowWrap: "anywhere" }}>
               <h1>Profil de {user.name}</h1>
               {isMe && (
                 <p><Link href="/edit_profile"><button className="tlb-btn" type="button">Modifier le profil</button></Link></p>
