@@ -11,7 +11,6 @@ export function TlbShell({ logged, children }: { logged: boolean; children: Reac
             <Link href="/">thelibrebook</Link>
           </span>
           <nav>
-            <Link href="/friends">Explorer</Link>
             {logged ? (
               <form action={logoutAction} style={{ display: "inline" }}>
                 <button type="submit" className="tlb-logout">Se déconnecter</button>
