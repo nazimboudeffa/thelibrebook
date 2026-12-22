@@ -16,6 +16,20 @@ services:
       EMAIL_MAX_AGE: ${EMAIL_MAX_AGE:-600}
     depends_on:
       - mongo
+    networks:
+      - default
+      - dokploy-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=dokploy-network"
+      - "traefik.http.routers.thelibrebook.rule=Host(`thelibrebook.com`) || Host(`www.thelibrebook.com`)"
+      - "traefik.http.routers.thelibrebook.entrypoints=websecure"
+      - "traefik.http.routers.thelibrebook.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.thelibrebook.middlewares=thelibrebook-www-redirect"
+      - "traefik.http.services.thelibrebook.loadbalancer.server.port=3000"
+      - "traefik.http.middlewares.thelibrebook-www-redirect.redirectregex.regex=^https://www\\.thelibrebook\\.com/(.*)"
+      - "traefik.http.middlewares.thelibrebook-www-redirect.redirectregex.replacement=https://thelibrebook.com/$${1}"
+      - "traefik.http.middlewares.thelibrebook-www-redirect.redirectregex.permanent=true"
 
   mongo:
     image: mongo:7
@@ -25,3 +39,7 @@ services:
 
 volumes:
   mongo-data:
+
+networks:
+  dokploy-network:
+    external: true

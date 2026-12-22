@@ -34,9 +34,13 @@ les données entre les redéploiements.
    généré par Dokploy (labels Traefik, réseau, volumes).
 6. Tester sur l'URL générée par Dokploy : page d'accueil, connexion par
    lien magique, création du premier compte.
-7. Onglet **Domains** : ajouter `thelibrebook.com`, port **3000**,
-   activer le HTTPS. Basculer le DNS seulement quand le test est bon,
-   puis supprimer l'ancien déploiement.
+7. Domaines : ils sont déclarés dans le compose par les labels Traefik
+   (`thelibrebook.com` et `www.thelibrebook.com`, avec redirection
+   permanente de www vers le domaine de base). Ne pas ajouter ces
+   domaines dans l'onglet **Domains** de Dokploy, sinon les routeurs
+   se contredisent. Le DNS des deux noms doit pointer vers le serveur.
+   Basculer le DNS seulement quand le test est bon, puis supprimer
+   l'ancien déploiement.
 
 ## 2. Vérifier
 
