@@ -20,6 +20,8 @@ services:
       EMAIL_SERVER: ${EMAIL_SERVER}
       EMAIL_FROM: ${EMAIL_FROM}
       EMAIL_MAX_AGE: ${EMAIL_MAX_AGE:-600}
+      DOMAIN: ${DOMAIN:-thelibrebook.com}
+      PLAUSIBLE_LINK: ${PLAUSIBLE_LINK:-}
     depends_on:
       - mongo
     networks:

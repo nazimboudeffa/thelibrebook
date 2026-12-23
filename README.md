@@ -49,6 +49,14 @@ Auth.js crée automatiquement le compte lors de la première connexion avec une 
 Les comptes seedés sont `dupont@example.com`,
 `durand@example.com` et `mark.zuckerberg@facebook.com` — **aucun mot de passe** n'est stocké.
 
+### Statistiques (Plausible, optionnel)
+
+Définir `PLAUSIBLE_LINK` dans l'environnement (en local dans `.env.local`, ou dans
+Dokploy via l'onglet **Environment**) avec l'URL du script Plausible, par exemple
+`https://plausible.io/js/script.js`. Le script est injecté au rendu serveur,
+avec `data-domain` issu de `DOMAIN` (ou de `AUTH_URL` en local), sans rien
+coder en dur. Sans `PLAUSIBLE_LINK`, aucun script de suivi n'est chargé.
+
 ## Logique des messages (identique à Social140)
 
 Le mur `/messages` applique exactement les règles de Social140 :

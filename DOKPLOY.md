@@ -30,11 +30,19 @@ les données entre les redéploiements.
    DOMAIN=thelibrebook.com
    APP_NAME=thelibrebook
    DB_NAME=thelibrebook
+   PLAUSIBLE_LINK=https://plausible.io/js/script.js
    ```
    `DOMAIN`, `APP_NAME` et `DB_NAME` rendent le compose générique :
    pour un autre site, changer ces trois variables suffit, le routage,
    le certificat et la redirection www suivent. Sans elles, les valeurs
    par défaut sont celles de The Libre Book.
+   `PLAUSIBLE_LINK` est optionnel : URL du script Plausible (cloud ou instance
+   auto-hébergée, par exemple `https://stats.mondomaine.fr` ; les options comme
+   `?outbound-links` sont conservées). Sans elle, aucun script n'est injecté.
+   Le `data-domain` reprend `DOMAIN` ci-dessus (le même que celui des labels
+   Traefik), donc changer `DOMAIN` suffit aussi pour le suivi. La variable est
+   lue à l'exécution par Next.js : la changer dans Dokploy ne nécessite pas de
+   reconstruire l'image.
    `MONGODB_URI` et `MONGODB_DB` sont déjà dans le compose : l'application
    parle au service `mongo` du même compose, MongoDB n'est pas exposé dehors.
 5. **Deploy**. Le bouton **Preview Compose** montre le fichier final
